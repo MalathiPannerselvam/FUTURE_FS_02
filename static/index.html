@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadSphere CRM | Client Lead Management System</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styling stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ================= 1. SECURE ADMIN LOGIN SCREEN ================= -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fa-solid fa-cloud-bolt"></i>
+                <span>LeadSphere</span>
+            </div>
+            <p class="login-subtitle">Client Lead Management System</p>
+            
+            <div id="login-error-alert" class="login-error">
+                <!-- Errors injected here -->
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Admin Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" required placeholder="e.g. admin">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" required placeholder="••••••••">
+                    </div>
+                </div>
+                <button type="submit" class="btn-login" id="btn-login-submit">
+                    <span>Sign In</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= 2. MAIN CRM PANEL ================= -->
+    <div id="crm-panel" class="crm-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-cloud-bolt"></i>
+                    <span>LeadSphere</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-tab="dashboard">
+                    <a href="#"><i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="nav-item" data-tab="leads">
+                    <a href="#"><i class="fa-solid fa-users-rectangle"></i> <span>Leads Manager</span></a>
+                </li>
+                <li class="nav-item" data-tab="simulator">
+                    <a href="#"><i class="fa-solid fa-window-restore"></i> <span>Form Simulator</span></a>
+                </li>
+                <li class="nav-item" data-tab="settings">
+                    <a href="#"><i class="fa-solid fa-sliders"></i> <span>System Settings</span></a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info">
+                        <h4 id="admin-display-name">Administrator</h4>
+                        <p>crm-operator</p>
+                    </div>
+                </div>
+                <button id="btn-logout-sidebar" class="btn-logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- View Content Wrapper -->
+        <main class="main-content">
+            
+            <!-- ====== VIEW A: DASHBOARD ====== -->
+            <div id="tab-dashboard" class="dashboard-view active">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Analytics Dashboard</h2>
+                        <p>Track agency client acquisition metrics and source channels.</p>
+                    </div>
+                </div>
+                
+                <!-- Metrics KPI Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card total">
+                        <div class="metric-info">
+                            <h5>Total Leads</h5>
+                            <div class="metric-value" id="kpi-total">0</div>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                    <div class="metric-card new">
+                        <div class="metric-info">
+                            <h5>New Leads</h5>
+                            <div class="metric-value" id="kpi-new">0</div>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    </div>
+                    <div class="metric-card contacted">
+                        <div class="metric-info">
+                            <h5>Contacted</h5>
+                            <div class="metric-value" id="kpi-contacted">0</div>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                    </div>
+                    <div class="metric-card converted">
+                        <div class="metric-info">
+                            <h5>Converted</h5>
+                            <div class="metric-value" id="kpi-converted">0</div>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-user-check"></i></div>
+                    </div>
+                    <div class="metric-card rate">
+                        <div class="metric-info">
+                            <h5>Conversion Rate</h5>
+                            <div class="metric-value" id="kpi-rate">0%</div>
+                        </div>
+                        <div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                </div>
+                
+                <!-- Analytics Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Lead Inflow Trend (Last 7 Days)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Acquisition Channels</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="sourcesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== VIEW B: LEADS MANAGER ====== -->
+            <div id="tab-leads" class="leads-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Leads Manager</h2>
+                        <p>Search, filter, view details, and track conversions of inbound inquiries.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button id="btn-add-manual-lead" class="btn btn-primary">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Add New Lead</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Toolbar filters -->
+                <div class="leads-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Search by name, email, company, brief...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filter-status">Status</label>
+                        <select id="filter-status">
+                            <option value="">All Statuses</option>
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="converted">Converted</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filter-source">Source</label>
+                        <select id="filter-source">
+                            <option value="">All Sources</option>
+                            <option value="Website">Website</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="Google">Google</option>
+                            <option value="Referral">Referral</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Table Card -->
+                <div class="leads-table-card">
+                    <div class="table-responsive">
+                        <table class="leads-table" id="leads-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="name">Lead Details <i class="fa-solid fa-sort"></i></th>
+                                    <th>Contact Info</th>
+                                    <th class="sortable" data-sort="source">Source <i class="fa-solid fa-sort"></i></th>
+                                    <th class="sortable" data-sort="status">Lead Status <i class="fa-solid fa-sort"></i></th>
+                                    <th class="sortable" data-sort="created_at">Date Logged <i class="fa-solid fa-sort"></i></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leads-table-body">
+                                <!-- JS Injected Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Table Empty State -->
+                    <div id="leads-empty-state" class="table-empty" style="display:none;">
+                        <i class="fa-solid fa-address-book"></i>
+                        <p>No leads found matching the filters or query.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== VIEW C: FORM SIMULATOR ====== -->
+            <div id="tab-simulator" class="simulator-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>Website Contact Form Simulator</h2>
+                        <p>Test form submissions from the client website and view API transaction logs.</p>
+                    </div>
+                </div>
+                
+                <div class="simulator-layout">
+                    <!-- Embedded agency page -->
+                    <div class="simulator-frame-card">
+                        <div class="simulator-frame-header">
+                            <div class="simulator-address">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>http://localhost:5000/website.html</span>
+                            </div>
+                            <button id="btn-refresh-simulator" class="btn-clear-console" title="Reload Frame">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                        </div>
+                        <iframe id="simulator-iframe" class="simulator-iframe" src="website.html"></iframe>
+                    </div>
+                    
+                    <!-- Logger Console -->
+                    <div class="console-logger-card">
+                        <div class="console-header">
+                            <div class="console-title">
+                                <div class="console-dot"></div>
+                                <span>Live CRM API Console Log</span>
+                            </div>
+                            <button id="btn-clear-console" class="btn-clear-console">
+                                <i class="fa-solid fa-trash-can"></i> Clear logs
+                            </button>
+                        </div>
+                        <div id="console-logs" class="console-logs">
+                            <div class="log-entry success">
+                                <div class="log-meta">
+                                    <span class="log-status status-200">READY</span>
+                                    <span class="log-time">System Ready</span>
+                                </div>
+                                <div class="log-body">Console listening on POST /api/leads endpoints...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== VIEW D: SYSTEM SETTINGS ====== -->
+            <div id="tab-settings" class="settings-view">
+                <div class="view-header">
+                    <div class="view-title">
+                        <h2>System Settings</h2>
+                        <p>Update administrator security credentials and configurations.</p>
+                    </div>
+                </div>
+                
+                <div class="settings-layout">
+                    <div class="settings-card">
+                        <div class="chart-header" style="margin-bottom: 24px;">
+                            <h3>Change Administrator Password</h3>
+                        </div>
+                        
+                        <div id="settings-message-alert" class="login-error" style="display:none; background-color: var(--success-bg); border-color: rgba(16,185,129,0.2); color: var(--success);">
+                            <!-- Status messages -->
+                        </div>
+                        <div id="settings-error-alert" class="login-error">
+                            <!-- Error messages -->
+                        </div>
+                        
+                        <form id="settings-password-form" class="settings-form">
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" required placeholder="Minimum 6 characters">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password" required placeholder="Retype password">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-save-settings">
+                                <i class="fa-solid fa-key"></i>
+                                <span>Update Password</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================= 3. SLIDE-OUT DETAIL DRAWER (TIMELINE & NOTES) ================= -->
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+    <div id="details-drawer" class="drawer">
+        <div class="drawer-header">
+            <h3>Lead Timeline & Info</h3>
+            <button id="btn-close-drawer" class="btn-close-drawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="drawer-content">
+            <!-- Lead Profile Fields -->
+            <div class="drawer-section">
+                <h4 class="drawer-section-title">Lead Information</h4>
+                <div class="drawer-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <p id="drawer-lead-name">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Company</label>
+                        <p id="drawer-lead-company">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <p id="drawer-lead-email">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <p id="drawer-lead-phone">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Lead Source</label>
+                        <p id="drawer-lead-source">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Current Status</label>
+                        <p id="drawer-lead-status">-</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Message Brief -->
+            <div class="drawer-section">
+                <h4 class="drawer-section-title">Project Brief / Message</h4>
+                <div class="message-box" id="drawer-lead-message">-</div>
+            </div>
+            
+            <!-- Notes & Activity Timeline -->
+            <div class="drawer-section">
+                <h4 class="drawer-section-title">Follow-up History</h4>
+                <div id="drawer-timeline" class="timeline">
+                    <!-- Note items dynamically loaded -->
+                </div>
+                
+                <!-- Append New Note Form -->
+                <form id="drawer-note-form" class="note-form">
+                    <textarea id="drawer-new-note" rows="3" required placeholder="Write a follow-up summary or note..."></textarea>
+                    <button type="submit" class="btn btn-primary btn-submit-note">
+                        <i class="fa-solid fa-comment-medical"></i>
+                        <span>Add Note</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 4. ADD / EDIT LEAD MODAL ================= -->
+    <div id="lead-modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Create New Lead</h3>
+                <button id="btn-close-lead-modal" class="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="lead-modal-form" class="modal-form">
+                    <input type="hidden" id="lead-form-id">
+                    
+                    <div class="form-group">
+                        <label for="lead-form-name">Full Name *</label>
+                        <input type="text" id="lead-form-name" required placeholder="e.g. Marco Rossi">
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-form-email">Email Address *</label>
+                        <input type="email" id="lead-form-email" required placeholder="e.g. marco@rossi.it">
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-form-phone">Phone Number</label>
+                        <input type="text" id="lead-form-phone" placeholder="e.g. +39 (02) 8392-10">
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-form-company">Company Name</label>
+                        <input type="text" id="lead-form-company" placeholder="e.g. Rossi Design Group">
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-form-source">Source</label>
+                        <select id="lead-form-source">
+                            <option value="Website">Website</option>
+                            <option value="LinkedIn">LinkedIn Campaign</option>
+                            <option value="Google">Google Search</option>
+                            <option value="Referral">Word of Mouth Referral</option>
+                            <option value="Instagram">Instagram/Social Media</option>
+                            <option value="Manual" selected>Manual Creation</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-form-status">Status</label>
+                        <select id="lead-form-status">
+                            <option value="new" selected>New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="converted">Converted</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="lead-form-message">Project Brief & Inquiry Details</label>
+                        <textarea id="lead-form-message" rows="4" placeholder="Briefly describe what client wants..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btn-cancel-lead-modal" class="btn btn-secondary">Cancel</button>
+                <button type="button" id="btn-save-lead-modal" class="btn btn-primary">Save Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 5. DELETE CONFIRMATION MODAL ================= -->
+    <div id="confirm-modal-overlay" class="modal-overlay">
+        <div class="modal confirm-modal">
+            <div class="modal-header">
+                <h3>Delete Lead</h3>
+                <button id="btn-close-confirm-modal" class="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="confirm-text">Are you sure you want to permanently delete this lead? This will also remove all historical follow-up notes. This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-confirm-modal" class="btn btn-secondary">Cancel</button>
+                <button id="btn-action-confirm-modal" class="btn btn-danger">Delete Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Main Logic Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
